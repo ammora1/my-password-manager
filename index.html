@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Securely manage your passwords locally with a clean and professional password manager.">
+  <title>VaultKey | Password Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="brand">VaultKey</div>
+      <p class="tagline">Smart password organization for daily use</p>
+    </div>
+    <div class="header-actions">
+      <button id="openTips" class="ghost" type="button">Security Tips</button>
+      <button id="themeToggle" class="secondary" type="button" aria-label="Toggle theme">Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Platform stats">
+    <article class="stat-card">
+      <p class="stat-value" data-count="50">0+</p>
+      <p class="stat-label">Happy Customers</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-value" data-count="1200">0+</p>
+      <p class="stat-label">Passwords Managed</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-value" data-count="99">0+</p>
+      <p class="stat-label">Security Score</p>
+    </article>
+  </section>
+
+  <main class="layout">
+    <section class="card form-card" aria-labelledby="form-title">
+      <h1 id="form-title">Manage Passwords</h1>
+      <form id="passwordForm" novalidate>
+        <input type="hidden" id="entryId">
+
+        <label for="site">Website or App</label>
+        <input id="site" name="site" type="text" placeholder="example.com" required>
+
+        <label for="username">Username or Email</label>
+        <input id="username" name="username" type="text" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" placeholder="Enter password" required>
+          <button type="button" id="togglePassword" class="secondary">Show</button>
+          <button type="button" id="generatePassword" class="secondary">Generate</button>
+        </div>
+
+        <div class="strength-wrap" aria-live="polite">
+          <div class="strength-bar-track">
+            <div id="strengthBar" class="strength-bar"></div>
+          </div>
+          <span id="strengthText">Strength: None</span>
+        </div>
+
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Recovery hints, backup codes, etc."></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="primary" id="saveBtn">Save Password</button>
+          <button type="button" id="clearBtn" class="ghost">Clear</button>
+        </div>
+      </form>
+      <p id="formMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card list-card" aria-labelledby="saved-title">
+      <div class="list-head">
+        <h2 id="saved-title">Saved Passwords</h2>
+        <input id="searchInput" type="search" placeholder="Search by site or username">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Site</th>
+              <th>Username</th>
+              <th>Password</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsTitle" hidden>
+    <div class="modal-card">
+      <h3 id="tipsTitle">Password Security Tips</h3>
+      <ul>
+        <li>Use unique passwords for each website.</li>
+        <li>Prefer 12+ characters with numbers and symbols.</li>
+        <li>Enable two-factor authentication when available.</li>
+      </ul>
+      <button id="closeTips" type="button" class="primary">Got It</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
